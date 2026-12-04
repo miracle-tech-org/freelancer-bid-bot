@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FL Bid Assistant</title>
+<style>
+  /* ---------- colours: black ---------- */
+  :root {
+    color-scheme: dark;
+    --bg: #000000; --card: #0c0c0c; --fg: #f5f5f5; --fg2: #d4d4d4; --muted: #a3a3a3; --faint: #737373;
+    --line: #262626; --line2: #3a3a3a; --hover: #171717;
+    --accent: #f5f5f5; --accent2: #e5e5e5; --accentSoft: #141414; --accentLine: #3a3a3a; --accentInk: #f5f5f5;
+    --ok: #e5e5e5; --okSoft: #141414; --okLine: #333333;
+    --red: #f87171; --redSoft: rgba(248, 113, 113, .12); --redLine: rgba(248, 113, 113, .35);
+    --yellow: #f5d76e; --yellowSoft: #1a1608; --yellowLine: #3d3420; --yellowFill: #e6c200; --yellowInk: #1a1400;
+    --ring: rgba(255, 255, 255, .28);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .55);
+    --shadowUp: 0 1px 2px rgba(0, 0, 0, .55), 0 2px 8px -2px rgba(0, 0, 0, .7);
+    --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --mono: "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+  }
+
+  /* ---------- icons (one-colour, drawn in the text colour) ---------- */
+  :root {
+    --i-play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 5.6v12.8a1.1 1.1 0 0 0 1.7.95l10.2-6.4a1.1 1.1 0 0 0 0-1.9L8.7 4.65A1.1 1.1 0 0 0 7 5.6z'/%3E%3C/svg%3E");
+    --i-mega: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10.5v3a1 1 0 0 0 1 1h2l6 4v-13l-6 4h-2a1 1 0 0 0-1 1z'/%3E%3Cpath d='M16 9a4.5 4.5 0 0 1 0 6'/%3E%3Cpath d='M18.8 6.2a8.5 8.5 0 0 1 0 11.6'/%3E%3C/svg%3E");
+    --i-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 3.5l2.6 5.3 5.8.85-4.2 4.1 1 5.8L12 16.8l-5.2 2.75 1-5.8-4.2-4.1 5.8-.85z'/%3E%3C/svg%3E");
+    --i-zap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M13.5 2.5 4.5 13.5H12l-1.5 8 9-11H12z'/%3E%3C/svg%3E");
+    --i-reply: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 14a2 2 0 0 1-2 2H8.5l-5 4V5.5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z'/%3E%3Cpath d='M10.5 7 8 9.5l2.5 2.5'/%3E%3Cpath d='M8 9.5h6a2.5 2.5 0 0 1 2.5 2.5'/%3E%3C/svg%3E");
+    --i-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8.5' y='8.5' width='12' height='12' rx='2.5'/%3E%3Cpath d='M15.5 5.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h.5'/%3E%3C/svg%3E");
+    --i-clip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='2.5' width='8' height='4' rx='1'/%3E%3Cpath d='M16 4.5h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h2'/%3E%3Cpath d='m9 14 2 2 4-4'/%3E%3C/svg%3E");
+    --i-stop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6' y='6' width='12' height='12' rx='2.5'/%3E%3C/svg%3E");
+    --i-sliders: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h8.5M17.5 7H20M4 17h2.5M11.5 17H20'/%3E%3Ccircle cx='15' cy='7' r='2.5'/%3E%3Ccircle cx='9' cy='17' r='2.5'/%3E%3C/svg%3E");
+    --i-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 9.5 5.5 5.5 5.5-5.5'/%3E%3C/svg%3E");
+    --i-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+    --i-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5v5.5M12 16.5h.01'/%3E%3C/svg%3E");
+    --i-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E");
+    --i-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5.5v13M5.5 12h13'/%3E%3C/svg%3E");
+    --i-filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3.5 5h17l-6.5 7.5v6l-4 2v-8z'/%3E%3C/svg%3E");
+    --i-bot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='8' width='16' height='12' rx='3'/%3E%3Cpath d='M12 8V4.5M9 13v1.5M15 13v1.5'/%3E%3Ccircle cx='12' cy='3.5' r='1'/%3E%3C/svg%3E");
+    --i-chat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M20.5 11.5a8.5 8.5 0 0 1-12.2 7.65L3.5 20.5l1.35-4.6A8.5 8.5 0 1 1 20.5 11.5z'/%3E%3C/svg%3E");
+    --i-tag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3.5 12.6V5a1.5 1.5 0 0 1 1.5-1.5h7.6l8 8a1.6 1.6 0 0 1 0 2.25l-6.9 6.9a1.6 1.6 0 0 1-2.25 0z'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3C/svg%3E");
+    --i-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3.5 2'/%3E%3C/svg%3E");
+    --i-spark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M11 3.5l1.9 4.9 4.9 1.9-4.9 1.9L11 17.1l-1.9-4.9-4.9-1.9 4.9-1.9z'/%3E%3Cpath d='M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z'/%3E%3C/svg%3E");
+    --i-newchat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 14a2 2 0 0 1-2 2H8.5l-5 4V5.5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z'/%3E%3Cpath d='M12 6.5v6M9 9.5h6'/%3E%3C/svg%3E");
+    --i-list: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01'/%3E%3C/svg%3E");
+    --i-timer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='13.5' r='7.5'/%3E%3Cpath d='M12 9.5v4l2.5 1.5M9.5 2.5h5M12 2.5V6'/%3E%3C/svg%3E");
+    --i-case: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='7' width='17' height='13' rx='2.5'/%3E%3Cpath d='M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7M3.5 12.5h17'/%3E%3C/svg%3E");
+  }
+  .ico, button.i::before, summary::before, #notice::before, h3.cardHead::before {
+    content: ""; flex: none; width: 14px; height: 14px; background: currentColor;
+    -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
+  }
+
+  /* ---------- base ---------- */
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
+  body { margin: 0; padding: 10px; background: var(--bg); color: var(--fg); font: 12.5px/1.45 var(--font);
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  button { font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .005em; height: 30px; padding: 0 10px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; box-shadow: var(--shadow);
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+    transition: background-color .12s, border-color .12s, color .12s, box-shadow .12s, transform .06s, opacity .12s; }
+  button:hover:not(:disabled) { background: var(--hover); border-color: var(--line2); }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+  button:disabled { opacity: .42; cursor: default; box-shadow: none; }
+  button.i::before { width: 13px; height: 13px; }
+
+  /* ---------- the button column ---------- */
+  .main { display: grid; gap: 6px; width: 196px; }
+  body:has(#more:not([hidden])) .main { width: auto; }
+  body.page-messages .projOnly, body.page-other .projOnly { display: none !important; }
+  body:not(.page-messages) .chatOnly { display: none !important; }
+  body.page-other .notOther { display: none !important; }
+  #autoInfo, #bgInfo, #notice, .statusCard { contain: inline-size; }
+
+  /* Skills % and the Manual / Auto switch */
+  .topRow { display: flex; justify-content: space-between; align-items: center; gap: 8px; height: 28px; margin-bottom: 2px; }
+  .pct { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--muted); cursor: default; }
+  .pct .inGroup { display: inline-flex; align-items: center; height: 24px; border: 1px solid var(--line); border-radius: 7px; background: var(--card);
+    box-shadow: var(--shadow); padding-right: 7px; transition: border-color .12s, box-shadow .12s; }
+  .pct .inGroup:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+  #skillMatchTop { width: 32px; height: 22px; border: 0; border-radius: 6px; background: transparent; box-shadow: none; color: var(--fg); font: 600 12px var(--font);
+    padding: 0 1px 0 8px; outline: none; font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
+  #skillMatchTop:focus { box-shadow: none; }
+  #autoMinTop { width: 46px; height: 18px; border: 0; border-radius: 5px; background: transparent; box-shadow: none; color: var(--fg); font: 600 11px var(--font);
+    padding: 0 0 0 2px; outline: none; font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
+  #autoMinTop:focus { box-shadow: none; }
+  #autoMinTop::-webkit-outer-spin-button, #autoMinTop::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .pct .suf.pre { padding-left: 5px; }
+  #skillMatchTop::-webkit-outer-spin-button, #skillMatchTop::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .pct .suf { color: var(--faint); font-size: 11px; }
+  .switch { display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 600; color: var(--muted); cursor: pointer; user-select: none; }
+  .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .switch .track { width: 32px; height: 18px; border-radius: 999px; background: var(--line2); position: relative; transition: background .18s; flex: none;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .12); }
+  .switch .track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: left .18s cubic-bezier(.3, .7, .4, 1); }
+  .switch input:checked + .track { background: var(--accent); }
+  .switch input:checked + .track::after { left: 16px; background: #0a0a0a; }
+  .switch input:focus-visible + .track { box-shadow: 0 0 0 3px var(--ring); }
+  .switch:has(input:checked) #autoLabel { color: var(--accent); }
+
+  /* small coloured lines: auto bid, client answers, the background */
+  /* (panel.js sets their class to "warn" or "", so they are styled by id) */
+  #autoInfo, #bgInfo { --ico: var(--i-check); display: flex; gap: 6px; align-items: flex-start; font-size: 11px; line-height: 1.4; font-weight: 500;
+    padding: 6px 8px; border-radius: 8px; color: var(--ok); background: var(--okSoft); border: 1px solid var(--okLine); }
+  #autoInfo::before, #bgInfo::before { content: ""; flex: none; width: 12px; height: 12px; margin-top: 1px; background: currentColor;
+    -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+  #autoInfo.warn, #bgInfo { --ico: var(--i-alert); color: var(--yellow); background: var(--yellowSoft); border-color: var(--yellowLine); }
+
+  /* Start */
+  #start { --ico: var(--i-play); height: 38px; border-radius: 10px; font-size: 13.5px; font-weight: 650; letter-spacing: .01em; justify-content: flex-start;
+    gap: 8px; padding: 0 8px 0 13px; color: #0a0a0a; border: 0;
+    background: #f5f5f5;
+    box-shadow: none; }
+  #start::before { width: 12px; height: 12px; }
+  #start:hover:not(:disabled) { background: #ffffff; filter: none; }
+  #start:focus-visible { box-shadow: 0 0 0 3px var(--ring); }
+  #start:disabled { opacity: .5; box-shadow: none; }
+  #start .key { margin-left: auto; font: 600 10.5px/1 var(--font); letter-spacing: .02em; padding: 4px 6px; border-radius: 6px;
+    background: rgba(0, 0, 0, .08); border: 1px solid rgba(0, 0, 0, .14); color: #111; }
+  #start .key:empty { display: none; }
+
+  /* small grey headings over a group of buttons */
+  .groupLabel { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin: 4px 0 -2px 2px; }
+
+  /* Sponsored / Highlight / both */
+  .ups { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ups .wide { grid-column: 1 / -1; }
+  .ups button { color: var(--accentInk); background: var(--accentSoft); border-color: var(--accentLine); box-shadow: none; padding: 0 8px; }
+  .ups button:hover:not(:disabled) { background: var(--accentSoft); border-color: var(--accent); color: var(--accent); }
+  #startSponsored { --ico: var(--i-mega); }
+  #startHighlight { --ico: var(--i-star); }
+  #startBoth { --ico: var(--i-zap); }
+  #strongBid { --ico: var(--i-zap); color: var(--accentInk); border-color: var(--accentLine); font-weight: 700; }
+  #strongBid:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+
+  /* Continue (paused for review) and Click to copy: yellow, they wait for you */
+  #continue, #copyAgain { color: var(--yellowInk); border: 0; height: 34px; border-radius: 9px; font-size: 13px;
+    background: linear-gradient(135deg, #ffd54a 0%, #ffc233 55%, #f5b000 100%);
+    box-shadow: 0 1px 2px rgba(181, 128, 0, .35), 0 6px 14px -4px rgba(245, 176, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .35);
+    animation: nudge 2.2s ease-in-out infinite; }
+  #continue { --ico: var(--i-check); }
+  #copyAgain { --ico: var(--i-clip); }
+  #continue:hover, #copyAgain:hover { background: linear-gradient(135deg, #ffdc63 0%, #ffca47 55%, #ffb800 100%) !important; }
+  @keyframes nudge {
+    0%, 100% { box-shadow: 0 1px 2px rgba(181, 128, 0, .35), 0 6px 14px -4px rgba(245, 176, 0, .55), 0 0 0 0 rgba(255, 194, 51, .55); }
+    50% { box-shadow: 0 1px 2px rgba(181, 128, 0, .35), 0 6px 14px -4px rgba(245, 176, 0, .55), 0 0 0 5px rgba(255, 194, 51, 0); }
+  }
+
+  #replyClient { --ico: var(--i-reply); }
+
+  /* copy buttons: one joined row */
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); overflow: hidden; }
+  .seg button { flex: 1 1 0; min-width: 0; height: 28px; border: 0; border-radius: 0; box-shadow: none; background: transparent; font-size: 11.5px;
+    padding: 0 4px; color: var(--fg2); }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button:hover:not(:disabled) { background: var(--hover); color: var(--fg); }
+  .seg button:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+  .groupLabel.copyHead { display: flex; align-items: center; gap: 5px; }
+  .groupLabel.copyHead .ico { --ico: var(--i-copy); width: 11px; height: 11px; }
+
+  /* Stop + Settings */
+  .ctrl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 2px; }
+  #stop { --ico: var(--i-stop); }
+  #stop:not(:disabled) { color: #fff; border: 0; background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    box-shadow: 0 1px 2px rgba(220, 38, 38, .35), 0 6px 14px -4px rgba(220, 38, 38, .5); }
+  #stop:not(:disabled):hover { background: linear-gradient(135deg, #f25555 0%, #e02f2f 100%); }
+  #stop:disabled { opacity: 1; color: var(--faint); background: var(--card); border-color: var(--line); }
+  #toggleMore { --ico: var(--i-sliders); color: var(--fg2); }
+  #toggleMore::after { content: ""; width: 10px; height: 10px; background: currentColor; opacity: .7; margin-left: -1px;
+    -webkit-mask: var(--i-chev) center / contain no-repeat; mask: var(--i-chev) center / contain no-repeat; transition: transform .18s; }
+  #toggleMore[aria-expanded=true] { color: var(--accentInk); background: var(--accentSoft); border-color: var(--accentLine); }
+  #toggleMore[aria-expanded=true]::after { transform: rotate(180deg); }
+
+  /* a project that cannot be bid on, or a short message from a copy button */
+  #notice { --ico: var(--i-alert); display: flex; align-items: flex-start; gap: 7px; padding: 7px 9px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    line-height: 1.35; color: var(--red); background: var(--redSoft); border: 1px solid var(--redLine); }
+  #notice::before { margin-top: 1px; }
+  #notice.warn { color: var(--yellow); background: var(--yellowSoft); border-color: var(--yellowLine); }
+
+  /* the status line, with a dot that shows what the box is doing */
+  .statusCard { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px 8px 10px; box-shadow: var(--shadow); }
+  #status { position: relative; padding-left: 15px; font-size: 12px; font-weight: 600; color: var(--fg); overflow-wrap: anywhere; }
+  #status::before { content: ""; position: absolute; left: 0; top: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+  #status[data-kind=ok]::before { background: var(--ok); box-shadow: 0 0 0 3px var(--okSoft); }
+  #status[data-kind=err]::before { background: var(--red); box-shadow: 0 0 0 3px var(--redSoft); }
+  #status[data-kind=err] { color: var(--red); }
+  body:has(#stop:not(:disabled)) #status::before { background: var(--accent); animation: beat 1.3s ease-out infinite; }
+  body:has(#continue:not([hidden])) #status::before { background: var(--yellowFill); box-shadow: 0 0 0 3px var(--yellowSoft); animation: none; }
+  @keyframes beat { 0% { box-shadow: 0 0 0 0 var(--ring); } 100% { box-shadow: 0 0 0 7px rgba(22, 119, 229, 0); } }
+  #info, #timing { font-size: 11px; line-height: 1.4; color: var(--muted); padding-left: 15px; margin-top: 3px; overflow-wrap: anywhere; }
+  #info:empty { display: none; }
+  #timing { font-variant-numeric: tabular-nums; }
+  #timing.warn { color: var(--yellow); }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* ---------- Settings ---------- */
+  #more { margin-top: 12px; display: grid; gap: 10px; }
+  .setHead { display: flex; align-items: center; gap: 10px; padding: 2px 2px 4px; }
+  .setHead img { width: 30px; height: 30px; border-radius: 8px; box-shadow: var(--shadowUp); flex: none; }
+  .setName { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+  .setName b { font-size: 13.5px; font-weight: 700; letter-spacing: -.005em; }
+  #ver { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .setKey { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+  kbd { font: 600 11px/1 var(--font); padding: 4px 7px; border-radius: 6px; background: var(--card); border: 1px solid var(--line2);
+    border-bottom-width: 2px; color: var(--fg); white-space: nowrap; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  section.card { padding: 12px; display: grid; gap: 10px; }
+  h3.cardHead { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 12.5px; font-weight: 700; }
+  h3.cardHead::before, summary::before { color: var(--accent); width: 15px; height: 15px; }
+  #genCard h3::before { --ico: var(--i-case); }
+  #timeCard h3::before { --ico: var(--i-timer); }
+
+  details.card { overflow: hidden; }
+  summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 11px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    user-select: none; transition: background .12s; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background: var(--hover); }
+  summary:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--ring); }
+  summary::after { content: ""; margin-left: auto; width: 12px; height: 12px; background: var(--faint);
+    -webkit-mask: var(--i-chev) center / contain no-repeat; mask: var(--i-chev) center / contain no-repeat; transition: transform .18s; }
+  details[open] > summary { border-bottom: 1px solid var(--line); }
+  details[open] > summary::after { transform: rotate(180deg); }
+  .cardBody { padding: 10px 12px 12px; display: grid; gap: 8px; }
+  #clientBox { --ico: var(--i-filter); }
+  #autoBox { --ico: var(--i-bot); }
+  #replyBox { --ico: var(--i-chat); }
+  #pricesBox { --ico: var(--i-tag); }
+  #promptBox { --ico: var(--i-spark); }
+  #newChatBox { --ico: var(--i-newchat); }
+  #logBox { --ico: var(--i-list); }
+
+  .field { display: grid; gap: 6px; }
+  .label { font-size: 12px; font-weight: 600; color: var(--fg); }
+  .small, .hint { color: var(--muted); font-size: 11.5px; line-height: 1.5; margin: 0; }
+  .small b, .hint b { color: var(--fg2); }
+  .small.err, #rulesMsg.err { color: var(--red); }
+  .small button, button.sm { height: 26px; padding: 0 9px; font-size: 11.5px; border-radius: 7px; vertical-align: middle; }
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; }
+  button.add::before { --ico: var(--i-plus); content: ""; width: 11px; height: 11px; background: currentColor;
+    -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+
+  /* the AI chat: two joined choices */
+  .choice { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; gap: 3px; background: var(--hover); border: 1px solid var(--line); border-radius: 9px; }
+  .choice label { position: relative; display: flex; align-items: center; justify-content: center; height: 28px; border-radius: 7px; font-size: 12px;
+    font-weight: 600; color: var(--muted); cursor: pointer; transition: background .12s, color .12s, box-shadow .12s; }
+  .choice label:hover { color: var(--fg); }
+  .choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .choice label:has(input:checked) { background: var(--card); color: var(--fg); box-shadow: 0 1px 2px rgba(0, 0, 0, .1), 0 0 0 1px var(--line); }
+  .choice label:has(input:focus-visible) { box-shadow: 0 0 0 3px var(--ring); }
+
+  /* on/off settings: a switch drawn on the checkbox itself */
+  label.opt { display: flex; gap: 10px; align-items: flex-start; margin: 0; cursor: pointer; font-size: 12px; line-height: 1.45; color: var(--fg); }
+  label.opt input[type=checkbox] { -webkit-appearance: none; appearance: none; flex: none; position: relative; width: 30px; height: 18px; margin: 0;
+    border-radius: 999px; background: var(--line2); cursor: pointer; transition: background .18s; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .12); }
+  label.opt input[type=checkbox]::before { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%;
+    background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: left .18s cubic-bezier(.3, .7, .4, 1); }
+  label.opt input[type=checkbox]:checked { background: var(--accent); }
+  label.opt input[type=checkbox]:checked::before { left: 14px; background: #0a0a0a; }
+  label.opt input[type=checkbox]:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+  label.opt > span { padding-top: 1px; }
+
+  /* upgrade checkboxes: chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px 0 8px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--card); font-size: 12px; font-weight: 600; color: var(--fg2); cursor: pointer; transition: background .12s, border-color .12s, color .12s; }
+  .chip:hover { border-color: var(--line2); }
+  .chip:has(input:checked) { background: var(--accentSoft); border-color: var(--accentLine); color: var(--accentInk); }
+  .chip input, .checkRow input { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; margin: 0; flex: none; border: 1.5px solid var(--line2);
+    border-radius: 4px; background: var(--card) center / 10px no-repeat; cursor: pointer; transition: background-color .12s, border-color .12s; }
+  .chip input:checked, .checkRow input:checked { border-color: var(--accent); background-color: var(--accent);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+  .chip input:focus-visible, .checkRow input:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+
+  /* number fields */
+  input[type=number] { font: 600 12px var(--font); font-variant-numeric: tabular-nums; height: 28px; padding: 0 8px; border-radius: 7px;
+    border: 1px solid var(--line); background: var(--card); color: var(--fg); box-shadow: var(--shadow); transition: border-color .12s, box-shadow .12s; }
+  input[type=number]::placeholder, input[type=text]::placeholder, textarea::placeholder { color: var(--faint); font-weight: 400; }
+  input[type=number]:focus, input[type=text]:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+  .numRow { display: block; font-size: 12px; line-height: 2.1; color: var(--fg2); margin: 0; }
+  .numRow input { width: 58px; vertical-align: middle; margin: 0 2px; }
+  .numRow .unit { color: var(--faint); font-size: 11px; margin-right: 4px; }
+  /* Place Bid timing: a label on the left, its seconds on the right, one row each */
+  .timeGrid { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 12px; margin: 0; }
+  .timeGrid label { font-size: 12px; color: var(--fg2); line-height: 1.3; cursor: pointer; }
+  .timeGrid label small { display: block; font-size: 10.5px; color: var(--muted); }
+  .secBox { display: inline-flex; align-items: center; height: 28px; border: 1px solid var(--line); border-radius: 7px; background: var(--card);
+    box-shadow: var(--shadow); transition: border-color .12s, box-shadow .12s; }
+  .secBox:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+  .secBox input[type=number] { width: 46px; height: 26px; border: 0; box-shadow: none; background: transparent; text-align: right; padding: 0 2px 0 6px; }
+  .secBox input[type=number]:focus { box-shadow: none; }
+  .secBox span { padding: 0 9px 0 3px; color: var(--muted); font-size: 11px; font-weight: 600; }
+  .timeRule { grid-column: 1 / -1; height: 0; border-top: 1px dashed var(--line); margin: 2px 0; }
+  #timeSum { margin: 0; padding: 7px 10px; border-radius: 8px; background: var(--accentSoft); border: 1px solid var(--accentLine);
+    color: var(--accentInk); font-size: 11.5px; font-weight: 600; line-height: 1.4; }
+
+  input[type=text], textarea { width: 100%; font: 12px/1.5 var(--mono); padding: 7px 9px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--fg); transition: border-color .12s, box-shadow .12s; }
+  textarea { min-height: 220px; resize: vertical; }
+  #mySkills { min-height: 96px; }
+
+  /* the country and price tables */
+  table.rules { border-collapse: separate; border-spacing: 0 4px; margin: -4px 0; font-size: 12px; width: 100%; table-layout: fixed; }
+  table.rules th { font-size: 10px; font-weight: 700; letter-spacing: .05em; line-height: 1.25; text-transform: uppercase; color: var(--faint); text-align: left;
+    padding: 0 5px 0 0; vertical-align: bottom; }
+  #countryTable th:first-child { width: 40%; }
+  table.rules td { padding: 0 5px 0 0; }
+  table.rules td:last-child, table.rules th:last-child { padding-right: 0; width: 26px; }
+  table.rules input { width: 100%; min-width: 0; height: 28px; padding: 0 7px; }
+  table.rules input::placeholder { font-size: 11.5px; }
+  table.rules input.bad { border-color: var(--red); background: var(--redSoft); }
+  table.rules input.country { font: 600 12px var(--font); padding: 0 8px; background: var(--card); box-shadow: var(--shadow); }
+  #countryTable input[type=number] { width: 100%; }
+  table.rules td:last-child button { width: 26px; height: 26px; padding: 0; font-size: 0; color: var(--faint); background: transparent; border-color: transparent; box-shadow: none; }
+  table.rules td:last-child button::before { content: ""; width: 12px; height: 12px; background: currentColor;
+    -webkit-mask: var(--i-x) center / contain no-repeat; mask: var(--i-x) center / contain no-repeat; }
+  table.rules td:last-child button:hover { color: var(--red); background: var(--redSoft); border-color: transparent; }
+  .tableNote { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 4px 0 0; }
+
+  .checkRow { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--fg2); cursor: pointer; margin: 0; }
+  .checkRow b { color: var(--fg); }
+
+  /* Last bid and the log */
+  pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--line); padding: 8px 10px; border-radius: 8px;
+    margin: 6px 0 8px; font: 11.5px/1.5 var(--mono); color: var(--fg2); }
+  #last { color: var(--fg2); }
+  #log { list-style: none; margin: 0; padding: 0; font: 11px/1.5 var(--mono); border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+    background: var(--bg); }
+  #log:empty { display: none; }
+  #log li { padding: 5px 8px 5px 10px; border-bottom: 1px solid var(--line); white-space: pre-wrap; word-break: break-word; color: var(--fg2);
+    border-left: 2px solid transparent; }
+  #log li:last-child { border-bottom: 0; }
+  #log .err { color: var(--red); border-left-color: var(--red); background: var(--redSoft); }
+  #log .ok { color: var(--ok); border-left-color: var(--ok); }
+  #log .warn { color: var(--yellow); border-left-color: var(--yellow); }
+  #log .sep { border-bottom: 2px solid var(--line2); }
+  #copyLog::before { --ico: var(--i-copy); }
+
+  /* ---------- compact (v1.19.0): everything smaller ---------- */
+  body { padding: 5px; font-size: 11.5px; line-height: 1.35; }
+  button { height: 24px; padding: 0 7px; font-size: 11px; border-radius: 6px; gap: 4px; }
+  button.i::before { width: 11px; height: 11px; }
+  .main { gap: 4px; width: 146px; }
+  .topRow { height: 20px; margin: 0; gap: 4px; }
+  .pct { gap: 3px; font-size: 10.5px; }
+  .pct .inGroup { height: 20px; border-radius: 5px; padding-right: 4px; }
+  #skillMatchTop { width: 25px; height: 18px; font-size: 11px; padding: 0 0 0 5px; }
+  .pct .suf { font-size: 10px; }
+  .switch { gap: 4px; font-size: 10.5px; }
+  .switch .track { width: 26px; height: 15px; }
+  .switch .track::after { width: 11px; height: 11px; }
+  .switch input:checked + .track::after { left: 13px; }
+  #autoInfo, #bgInfo { padding: 3px 5px; font-size: 10px; line-height: 1.3; border-radius: 5px; gap: 4px; }
+  #autoInfo::before, #bgInfo::before { width: 10px; height: 10px; }
+  #start { height: 28px; border-radius: 7px; font-size: 12.5px; padding: 0 5px 0 9px; gap: 6px; }
+  #start::before { width: 10px; height: 10px; }
+  #start .key { font-size: 9px; padding: 2px 4px; border-radius: 4px; }
+  .ups { grid-template-columns: repeat(3, 1fr); gap: 3px; }
+  .ups button { height: 22px; padding: 0 2px; font-size: 10.5px; }
+  #continue, #copyAgain { height: 26px; border-radius: 7px; font-size: 12px; }
+  .seg { border-radius: 6px; }
+  .seg button { height: 22px; font-size: 10.5px; padding: 0 2px; }
+  .ctrl { grid-template-columns: 1fr 26px; gap: 4px; margin: 0; }
+  #toggleMore { padding: 0; }
+  #toggleMore::after { display: none; }
+  #notice { padding: 4px 6px; font-size: 10.5px; line-height: 1.3; gap: 5px; border-radius: 6px; }
+  #notice::before { width: 11px; height: 11px; }
+  .statusCard { padding: 4px 6px; border-radius: 6px; }
+  #status { font-size: 11px; padding-left: 10px; }
+  #status::before { top: 4px; width: 6px; height: 6px; }
+  #info, #timing { font-size: 10px; line-height: 1.3; padding-left: 10px; margin-top: 1px; }
+
+  #more { margin-top: 5px; gap: 5px; }
+  .setHead { gap: 6px; padding: 0 1px; }
+  .setHead img { width: 20px; height: 20px; border-radius: 5px; }
+  .setName b { font-size: 12px; }
+  #ver { font-size: 10px; }
+  .setKey { gap: 4px; }
+  kbd { font-size: 10px; padding: 2px 5px; border-radius: 4px; }
+  .card { border-radius: 7px; }
+  section.card { padding: 7px 8px; gap: 5px; }
+  h3.cardHead { font-size: 11.5px; gap: 6px; }
+  h3.cardHead::before, summary::before { width: 12px; height: 12px; }
+  summary { padding: 5px 8px; font-size: 11.5px; gap: 6px; }
+  summary::after { width: 10px; height: 10px; }
+  .cardBody { padding: 5px 8px 7px; gap: 5px; }
+  .field { gap: 3px; }
+  .label { font-size: 11px; }
+  .small, .hint { font-size: 10.5px; line-height: 1.35; }
+  .small button, button.sm { height: 22px; padding: 0 7px; font-size: 10.5px; border-radius: 5px; }
+  .actions { gap: 4px; }
+  .choice { padding: 2px; gap: 2px; border-radius: 6px; }
+  .choice label { height: 21px; font-size: 11px; border-radius: 5px; }
+  label.opt { gap: 7px; font-size: 11px; line-height: 1.35; }
+  label.opt input[type=checkbox] { width: 26px; height: 15px; }
+  label.opt input[type=checkbox]::before { width: 11px; height: 11px; }
+  label.opt input[type=checkbox]:checked::before { left: 13px; }
+  label.opt > span { padding-top: 0; }
+  .chips { gap: 4px; }
+  .chip { height: 22px; padding: 0 7px 0 5px; font-size: 11px; gap: 4px; }
+  .chip input, .checkRow input { width: 12px; height: 12px; background-size: 9px; }
+  input[type=number] { height: 22px; font-size: 11px; padding: 0 5px; border-radius: 5px; }
+  .numRow { font-size: 11px; line-height: 1.9; }
+  .numRow input { width: 46px; }
+  .timeGrid { gap: 4px 8px; }
+  .timeGrid label { font-size: 11px; }
+  .timeGrid label small { font-size: 10px; }
+  .secBox { height: 22px; border-radius: 5px; }
+  .secBox input[type=number] { width: 36px; height: 20px; }
+  .secBox span { padding: 0 6px 0 2px; font-size: 10px; }
+  #timeSum { padding: 3px 6px; font-size: 10.5px; line-height: 1.35; border-radius: 5px; }
+  input[type=text], textarea { font-size: 11px; line-height: 1.4; padding: 4px 6px; border-radius: 5px; }
+  textarea { min-height: 120px; }
+  #mySkills { min-height: 56px; }
+  table.rules { font-size: 11px; border-spacing: 0 3px; margin: -3px 0; }
+  table.rules th { font-size: 9px; padding-right: 3px; }
+  table.rules td { padding-right: 3px; }
+  table.rules input { height: 22px; padding: 0 4px; }
+  table.rules input.country { font-size: 11px; padding: 0 5px; }
+  table.rules td:last-child, table.rules th:last-child { width: 20px; }
+  table.rules td:last-child button { width: 20px; height: 20px; }
+  table.rules td:last-child button::before { width: 10px; height: 10px; }
+  .tableNote { font-size: 9px; margin-top: 2px; }
+  .checkRow { gap: 6px; font-size: 11px; }
+  pre { font-size: 10.5px; padding: 4px 6px; margin: 3px 0 5px; border-radius: 5px; }
+  #log { font-size: 10px; border-radius: 5px; }
+  #log li { padding: 3px 5px 3px 6px; }
+</style>
+</head>
+<body>
+  <div class="main">
+    <div class="topRow">
+      <label class="pct" title="Auto bid bids on a project when at least this share of its skills is in your skill list (Settings > Auto bid). The same number as in Settings."><span>Skills</span><span class="inGroup"><input type="number" id="skillMatchTop" min="1" max="100" step="1"><span class="suf">%</span></span></label>
+      <label class="switch" title="Auto: every new project page (from Freelancer's Updates, which this tab watches, or one you open in any tab) is bid on when it matches your skills (Settings > Auto bid). Manual: you press Start.">
+        <span id="autoLabel">Manual</span><input type="checkbox" id="auto"><span class="track"></span>
+      </label>
+    </div>
+    <div class="topRow">
+      <label class="pct" title="Auto bid's minimum budget: it bids only on fixed-price projects whose budget goes up to this many USD or more (the top of the budget counts; 10,000 INR = $100; 0 = any). The same number as Settings > Auto bid. Start and Strong Bid do not use it."><span>Min budget</span><span class="inGroup"><span class="suf pre">$</span><input type="number" id="autoMinTop" min="0" step="1"></span></label>
+    </div>
+    <div id="autoInfo" hidden></div>
+    <div id="bgInfo" hidden title="The browser did not start the extension's background, which the shortcut, the toolbar icon and (in Firefox) the whole box need">The extension's background is not running: reload FL Bid Assistant in chrome://extensions (Firefox: about:debugging).</div>
+    <button id="start" class="i projOnly">Start<span id="startKey" class="key"></span></button>
+    <div class="ups projOnly">
+      <button id="startSponsored" class="up" title="Start this bid with the Sponsored upgrade (no Highlight)">Sponsor</button>
+      <button id="startHighlight" class="up" title="Start this bid with the Highlight upgrade (no Sponsored)">Highlight</button>
+      <button id="startBoth" class="up" title="Start this bid with the Sponsored and Highlight upgrades">Both</button>
+    </div>
+    <button id="strongBid" class="i projOnly" title="Bid on this project even if your client filter (country, budget, Payment verified, Deposit made) says no. Freelancer's own limits still apply.">Strong Bid</button>
+    <button id="continue" class="i" hidden title="Place the bid (and post the clarification question if it could not go up yet)">Continue</button>
+    <button id="replyClient" class="i projOnly" title="The client answered your question on this project's clarification board: your AI chat writes the answer and a few more questions, and the box posts it under the client's answer">Reply to client</button>
+    <div class="seg projOnly">
+      <button id="copyDetails" title="Copy this project's details (bid on or not)">Details</button>
+      <button id="copyProposal" title="Copy your own proposal on this project">Proposal</button>
+      <button id="copyAll" title="Copy the project's details and your proposal together">All</button>
+    </div>
+    <div class="seg chatOnly">
+      <button id="copyChatAll" title="Copy the whole chat (older messages are loaded first)">All chat</button>
+      <button id="copyChatLast" title="Copy the client's messages after your last message">Last chat</button>
+    </div>
+    <button id="copyAgain" class="i" hidden title="The copy needs one more click from you">Click to copy</button>
+    <div class="ctrl">
+      <button id="stop" class="i" disabled title="Stop the bid in progress">Stop</button>
+      <button id="toggleMore" class="i" aria-expanded="false" aria-controls="more" title="Settings" aria-label="Settings"></button>
+    </div>
+    <div id="notice" hidden></div>
+    <div class="statusCard">
+      <div id="status" role="status">Ready.</div>
+      <div id="info"></div>
+      <div id="timing" hidden></div>
+    </div>
+  </div>
+
+  <div id="more" hidden>
+    <div class="setHead">
+      <img src="icons/icon32.png" srcset="icons/icon32.png 1x, icons/icon48.png 1.5x, icons/icon128.png 2x" alt="">
+      <div class="setName"><b>FL Bid Assistant</b><span id="ver"></span></div>
+      <div class="setKey" title="The keyboard shortcut for Start (and Continue while paused for review)"><kbd id="shortcut">...</kbd><button id="setShortcut" class="sm">Change</button></div>
+    </div>
+
+    <section class="card" id="genCard">
+      <h3 class="cardHead">Bidding</h3>
+      <div class="field">
+        <span class="label">AI chat that writes the bids</span>
+        <div class="choice">
+          <label><input type="radio" name="ai" value="chatgpt">ChatGPT</label>
+          <label><input type="radio" name="ai" value="deepseek">DeepSeek</label>
+        </div>
+        <p class="hint">Open it next to Freelancer.</p>
+      </div>
+      <label class="opt"><input type="checkbox" id="review"> <span>Pause for review before Place Bid</span></label>
+      <label class="opt"><input type="checkbox" id="clarify"> <span>Post a clarification board question</span></label>
+      <label class="opt"><input type="checkbox" id="upSealed"> <span>Sealed bid</span></label>
+      <p class="hint">Sponsored / Highlight: only with the Sponsor / Highlight / Both buttons.</p>
+    </section>
+
+    <section class="card" id="timeCard">
+      <h3 class="cardHead">Place Bid timing</h3>
+      <p class="hint">Seconds after Start (the AI chat and filling count inside it).</p>
+      <div class="timeGrid">
+        <label for="waitNoBids">No bids yet<small>new: no "Average bid" shown</small></label>
+        <span class="secBox"><input type="number" id="waitNoBids" min="0" max="600" step="1" aria-label="Seconds when the project has no bids yet"><span>s</span></span>
+        <label for="waitWithBids">Already has bids<small>"Average bid" shown</small></label>
+        <span class="secBox"><input type="number" id="waitWithBids" min="0" max="600" step="1" aria-label="Seconds when the project already has bids"><span>s</span></span>
+      </div>
+      <p id="timeSum" aria-live="polite"></p>
+      <p class="hint">Place Bid is clicked once. Refused as "bidding too fast": the bid stays filled in for you; a longer time helps.</p>
+    </section>
+
+    <details id="clientBox" class="card">
+      <summary>Client filter</summary>
+      <div class="cardBody">
+        <p class="small">No bid when the client is from a country below or lacks what is ticked. What Freelancer does not show never stops a bid.</p>
+        <p class="small">An amount (USD; 10,000 INR = $100) = only budgets whose top reaches it; empty = none. India, fixed 250: $30&ndash;250 yes, $10&ndash;30 no.</p>
+        <table class="rules" id="countryTable">
+          <thead><tr><th>Country</th><th>Fixed from $</th><th>Hourly from $/hr</th><th></th></tr></thead><tbody></tbody>
+        </table>
+        <p class="actions"><button id="addCountry" class="sm add">Country</button></p>
+        <label class="checkRow"><input type="checkbox" id="needPayment"> <span>Only clients with <b>Payment verified</b></span></label>
+        <label class="checkRow"><input type="checkbox" id="needDeposit"> <span>Only clients with <b>Deposit made</b></span></label>
+        <p class="small" id="clientMsg"></p>
+      </div>
+    </details>
+
+    <details id="autoBox" class="card">
+      <summary>Auto bid</summary>
+      <div class="cardBody">
+        <p class="small">Auto: each new project page (Freelancer's Updates, or one you open) is bid on like Start, unless you bid already, it has too many bids or too few of your skills. Keep the AI chat open.</p>
+        <p class="small">My skills (as Freelancer names them), one per line or with commas:</p>
+        <textarea id="mySkills" spellcheck="false" placeholder="PHP&#10;SQL&#10;WordPress"></textarea>
+        <p class="actions projOnly"><button id="addSkills" class="sm add" title="Add the skills of the project on this page to the list">Add this project's skills</button></p>
+        <label class="numRow">Bid when at least <input type="number" id="skillMatch" min="1" max="100" step="1"><span class="unit">%</span> of the project's skills are in my list</label>
+        <label class="numRow">and the project has fewer than <input type="number" id="autoMaxBids" min="0" max="100000" step="1"> bids <span class="unit">(0 = any)</span></label>
+        <label class="numRow">Budget up to at least $<input type="number" id="autoMinFixed" min="0" step="1"> fixed</label>
+        <label class="numRow">Rate up to at least $<input type="number" id="autoMinHourly" min="0" step="1"><span class="unit">/hr</span> hourly</label>
+        <p class="small">Budget: the top of the project's budget counts, in USD (10,000 INR = $100; others converted); 0 = any. Also the "Min budget" box. $250 fixed: $30&ndash;250 yes, $10&ndash;30 no.</p>
+        <p class="small" id="autoMsg"></p>
+      </div>
+    </details>
+
+    <details id="replyBox" class="card">
+      <summary>Client answers</summary>
+      <div class="cardBody">
+        <p class="small"><b>Reply to client</b>: your AI chat answers the client's answer on the board and the box posts it, only when you press it.</p>
+        <p class="small">Never answered twice. With Pause for review, Continue posts it.</p>
+      </div>
+    </details>
+
+    <details id="pricesBox" class="card">
+      <summary>Prices</summary>
+      <div class="cardBody">
+        <p class="small">Your bid by the client's <b>minimum</b> budget, USD (EUR, GBP, AUD, CAD, NZD, SGD as-is; others converted). Empty "to" = no limit.</p>
+        <p class="tableNote">Fixed price</p>
+        <table class="rules" id="rulesFixed">
+          <thead><tr><th>Budget from</th><th>to</th><th>Bid</th><th>Days</th><th></th></tr></thead><tbody></tbody>
+        </table>
+        <p class="actions"><button id="addFixed" class="sm add">Fixed tier</button></p>
+        <p class="tableNote">Hourly</p>
+        <table class="rules" id="rulesHourly">
+          <thead><tr><th>Rate from</th><th>to</th><th>Bid / hr</th><th>Hrs / wk</th><th></th></tr></thead><tbody></tbody>
+        </table>
+        <p class="actions"><button id="addHourly" class="sm add">Hourly tier</button> <button id="resetRules" class="sm">Reset prices</button></p>
+        <p class="small" id="rulesMsg"></p>
+      </div>
+    </details>
+
+    <details id="promptBox" class="card">
+      <summary>AI instructions</summary>
+      <div class="cardBody">
+        <p class="small">Uses the ChatGPT / DeepSeek chat open next to Freelancer.</p>
+        <p class="small">Sent with each project. {{PROJECT}} = the project (else added at the end). The answer format is added by itself.</p>
+        <textarea id="prompt" spellcheck="false"></textarea>
+        <p class="actions"><button id="resetPrompt" class="sm">Reset prompt</button></p>
+      </div>
+    </details>
+
+    <details id="newChatBox" class="card">
+      <summary>Bid Strategy</summary>
+      <div class="cardBody">
+        <p class="small">After this many bids, the bid chat is deleted and a new chat gets the first message below.</p>
+        <label class="numRow">New chat after <input type="number" id="newChatAfter" min="0" max="500" step="1"> bids (0 = never)</label>
+        <p class="small">First message in a new chat (your bid prompt). Empty: a full or failing chat is still replaced, your strategy copied from it.</p>
+        <textarea id="firstPrompt" spellcheck="false" placeholder="Paste your bid creation prompt here"></textarea>
+        <p class="small" id="newChatMsg"></p>
+      </div>
+    </details>
+
+    <details id="logBox" class="card">
+      <summary>Log</summary>
+      <div class="cardBody">
+        <p class="actions"><button id="copyLog" class="sm i">Copy log</button></p>
+        <ol id="log"></ol>
+      </div>
+    </details>
+  </div>
+
+  <script src="ext-api.js"></script>
+  <script src="pricing.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
